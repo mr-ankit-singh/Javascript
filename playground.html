@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+ ╔═════════════════════════════════════════════════════════════════════════════╗
+ ║                    DOM PLAYGROUND — RUN DOM FILES HERE                    ║
+ ╚═════════════════════════════════════════════════════════════════════════════╝
+
+  HOW TO USE
+  ─────────────────────────────────────────────────────────
+   1. Open this file in a browser (double-click, or use the
+      VS Code "Live Server" extension — recommended).
+   2. Click a topic button below. The page reloads and runs
+      that file (?file=49_DOM_Introduction_And_Selectors.js).
+   3. Open DevTools (F12) → Console to see the output.
+   4. Every DOM file builds its own demo HTML inside #app.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Playground</title>
+    <style>
+        :root { --bg: #f7f7fb; --fg: #1d1d27; --card: #ffffff; --accent: #5b5bd6; --muted: #6b6b80; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #15151c; --fg: #ececf1; --card: #1f1f29; --accent: #8b8bf0; --muted: #a0a0b4; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+        header { padding: 16px; border-bottom: 1px solid #8884; }
+        header h1 { margin: 0 0 8px; font-size: 1.2rem; }
+        nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        nav a { padding: 6px 10px; border-radius: 6px; background: var(--card); color: var(--fg);
+                text-decoration: none; font-size: .85rem; border: 1px solid #8884; }
+        nav a.active { background: var(--accent); color: #fff; }
+        main { padding: 16px; }
+        #app { background: var(--card); padding: 16px; border-radius: 10px; min-height: 200px; border: 1px solid #8883; }
+        .hint { color: var(--muted); font-size: .85rem; }
+        button { cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid #8886; background: var(--card); color: var(--fg); }
+        input, select, textarea { padding: 6px; border-radius: 6px; border: 1px solid #8886; background: var(--bg); color: var(--fg); }
+        .box { padding: 12px; margin: 8px 0; border: 2px dashed #8888; border-radius: 8px; }
+        .highlight { background: #ffe58a55; outline: 2px solid #e0b000; }
+        .hidden { display: none; }
+        .error { color: #d33; font-size: .85rem; }
+        .valid { border-color: #2a2; }
+        .invalid { border-color: #d33; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧪 DOM Playground</h1>
+        <nav id="nav"></nav>
+        <p class="hint">Pick a topic → open DevTools Console (F12) to see logs.</p>
+    </header>
+    <main>
+        <div id="app"><p class="hint">No file selected yet.</p></div>
+    </main>
+
+    <script>
+        const files = [
+            "49_DOM_Introduction_And_Selectors.js",
+            "50_DOM_Manipulation.js",
+            "51_DOM_Traversal.js",
+            "52_Events.js",
+            "53_Event_Propagation_And_Delegation.js",
+            "54_Forms_And_Validation.js",
+            "55_BOM_Window_Location_History.js",
+            "56_Web_Storage_And_Cookies.js",
+            "57_Browser_APIs.js",
+            "58_Web_Components.js",
+            "59_Service_Workers_And_PWA.js",
+        ];
+        const current = new URLSearchParams(location.search).get("file");
+        const nav = document.getElementById("nav");
+        files.forEach((f) => {
+            const a = document.createElement("a");
+            a.href = `?file=${f}`;
+            a.textContent = f.replace(".js", "").replace(/_/g, " ");
+            if (f === current) a.className = "active";
+            nav.appendChild(a);
+        });
+        if (current && files.includes(current)) {
+            document.getElementById("app").innerHTML = "";
+            const s = document.createElement("script");
+            s.src = current;
+            document.body.appendChild(s);
+        }
+    </script>
+</body>
+</html>
